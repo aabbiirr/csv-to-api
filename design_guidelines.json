@@ -1,0 +1,122 @@
+{
+  "theme": "Dark Mode First - Terminal Brutalist / Dev Aesthetic",
+  "typography": {
+    "headings": {
+      "font": "Outfit",
+      "style": "tracking-tighter font-semibold",
+      "weights": "600, 700",
+      "fallback": "sans-serif"
+    },
+    "body": {
+      "font": "IBM Plex Sans",
+      "style": "tracking-normal leading-relaxed text-[#A1A1AA]",
+      "weights": "400, 500",
+      "fallback": "sans-serif"
+    },
+    "mono": {
+      "font": "JetBrains Mono",
+      "style": "tracking-tight text-sm",
+      "weights": "400, 500",
+      "fallback": "monospace"
+    }
+  },
+  "colors": {
+    "background": {
+      "base": "#09090B",
+      "panel": "#18181B",
+      "code": "#000000"
+    },
+    "foreground": {
+      "primary": "#FAFAFA",
+      "secondary": "#A1A1AA",
+      "muted": "#71717A"
+    },
+    "accent": {
+      "primary": "#CCFF00",
+      "primary_hover": "#B3E600",
+      "danger": "#EF4444",
+      "success": "#22C55E",
+      "border": "#27272A"
+    }
+  },
+  "visual_enhancers": {
+    "borders": "1px solid #27272A. Zero border-radius (rounded-none) for a brutalist, technical feel.",
+    "shadows": "Minimal to none. Use 1px borders and distinct background colors for hierarchy rather than heavy drop shadows.",
+    "effects": "Use 'The Tracing Beam' (Aceternity style) on the landing page feature cards. Add subtle noise texture overlays on dark panels."
+  },
+  "component_name": {
+    "buttons": "Flat, rounded-none. Primary buttons: bg-[#CCFF00] text-black font-semibold hover:bg-[#B3E600] transition-colors. Secondary buttons: bg-transparent border border-[#27272A] text-[#FAFAFA] hover:bg-[#18181B].",
+    "cards": "bg-[#18181B] border border-[#27272A] rounded-none. p-6 or p-8 spacing.",
+    "inputs": "bg-[#09090B] border border-[#27272A] text-[#FAFAFA] rounded-none focus:border-[#CCFF00] focus:ring-1 focus:ring-[#CCFF00] transition-all.",
+    "tables": "Dense rows, monospace for data cells, sticky headers.",
+    "code_blocks": "bg-black border border-[#27272A] p-4 font-mono text-sm text-[#A1A1AA] overflow-x-auto relative group. Must have a 'copy' button on hover."
+  },
+  "grids": {
+    "bento_marketing": "Use wide gaps (gap-8 to gap-12). Grid-cols-1 md:grid-cols-12. Span logic emphasizing asymmetry.",
+    "dashboard_density": "grid-cols-1 md:grid-cols-3 lg:grid-cols-4 with tight gaps (gap-4 or gap-6). Utilize h-full."
+  },
+  "layouts": {
+    "landing_page": "Bento Grid Protocol. Asymmetrical sections. Huge typography. Hero section with abstract data network image as dark background with bg-black/60 overlay.",
+    "dashboard": "Sidebar layout (w-64). Main content area with strict grid hierarchy. Dense and compact spacing.",
+    "project_details": "Two-column layout for API Reference: Left column for endpoints and parameters, Right column (sticky) for code snippets and response examples (9-section template).",
+    "header": "Glassmorphism header: bg-black/60 backdrop-blur-xl border-b border-[#27272A]."
+  },
+  "motion": {
+    "hover": "Instant or fast transitions (<150ms). translate-x-1 on lists, border color shifts.",
+    "page": "Fade in on mount. Staggered list reveals for dashboard items."
+  },
+  "accessibility": {
+    "contrast": "Ensure #A1A1AA against #09090B meets minimum 4.5:1 ratio. Text inside #CCFF00 buttons must be black.",
+    "focus": "focus-visible:ring-2 focus-visible:ring-[#CCFF00] focus-visible:outline-none focus-visible:ring-offset-2 focus-visible:ring-offset-[#09090B].",
+    "testing": "All interactive elements MUST include data-testid attribute (e.g., data-testid='copy-api-key-button')."
+  },
+  "media": {
+    "icons": "Use @phosphor-icons/react for a dense, developer-friendly look.",
+    "image_urls": [
+      {
+        "url": "https://images.unsplash.com/photo-1644088379091-d574269d422f?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1ODh8MHwxfHNlYXJjaHwxfHxhYnN0cmFjdCUyMGRhdGElMjBuZXR3b3JrJTIwZGFya3xlbnwwfHx8fDE3ODQyMzY2OTZ8MA&ixlib=rb-4.1.0&q=85",
+        "description": "Abstract data network with blue nodes",
+        "category": "landing_hero_background",
+        "placement": "Behind the main hero text on the landing page with heavy dark overlay (bg-black/60)."
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1762163516269-3c143e04175c?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1OTN8MHwxfHNlYXJjaHwxfHxzZXJ2ZXIlMjByYWNrJTIwZGFya3xlbnwwfHx8fDE3ODQyMzY2OTZ8MA&ixlib=rb-4.1.0&q=85",
+        "description": "Server rack with blinking green lights",
+        "category": "landing_feature",
+        "placement": "Feature bento grid illustrating the 'Dedicated MCP / Server endpoint' capability."
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1750969185331-e03829f72c7d?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1ODh8MHwxfHNlYXJjaHwzfHxhYnN0cmFjdCUyMGRhdGElMjBuZXR3b3JrJTIwZGFya3xlbnwwfHx8fDE3ODQyMzY2OTZ8MA&ixlib=rb-4.1.0&q=85",
+        "description": "Abstract blue lines and dots on black background",
+        "category": "landing_feature_bg",
+        "placement": "Background for the 'Connect Any App' feature card."
+      }
+    ]
+  },
+  "3d_libraries": {
+    "decision": "Not required for core MVP functionality, but `tsparticles` could be used for the abstract data nodes in the hero section if dynamic motion is preferred.",
+    "steps": [
+      "If implementing tsparticles, yarn add tsparticles @tsparticles/react",
+      "Configure with a subtle line-linked network preset.",
+      "Ensure z-index places particles behind hero text but above the solid background."
+    ]
+  },
+  "instructions_to_main_agent": [
+    "Run: yarn add @phosphor-icons/react",
+    "Configure Tailwind for dark mode by default using the provided hex colors.",
+    "Modify globals.css to set Shadcn's --radius to 0 for the brutalist aesthetic.",
+    "Do NOT center text globally in App.css or index.css.",
+    "Build the API documentation view in a split-pane layout: Left side for params/descriptions, Right side for runnable code blocks with syntax highlighting.",
+    "Ensure 'copy to clipboard' functionality is prominent for all API keys, endpoint URLs, and code snippets.",
+    "Build a robust CSV upload area using drag-and-drop mechanics with dashed borders and hover states."
+  ],
+  "UNIVERSAL_GUIDELINES_FOR_MAIN_AGENT": [
+    "Do not apply `transition: all`. Target specific properties instead.",
+    "Never center align the app container. Respect optical alignment.",
+    "Layer elements with proper z-index hierarchy.",
+    "Use Phosphor icons. No AI emojis (e.g., 🤖, 🚀).",
+    "Always use the specified image URLs from the media section, no placeholders.",
+    "Use sonner for toast notifications in the dashboard.",
+    "DO NOT use a completely transparent background in headers or overlays; always use a glassmorphism effect (e.g., bg-black/60 backdrop-blur-md) with a distinct bottom border."
+  ]
+}
