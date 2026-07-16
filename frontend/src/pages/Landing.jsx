@@ -254,7 +254,7 @@ export default function Landing() {
 
       <footer className="border-t border-[#27272A] py-10">
         <div className="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-4 text-xs font-mono text-[#71717A]">
-          <div>© 2026 CSVAPI — Built for developers.</div>
+          <div>© 2026 LogarithmicLeap. CSVAPI is built and owned by LogarithmicLeap.</div>
           <div className="flex items-center gap-4">
             <span>STATUS</span>
             <span className="flex items-center gap-1.5"><span className="w-1.5 h-1.5 bg-[#22C55E]" /> ALL SYSTEMS OPERATIONAL</span>

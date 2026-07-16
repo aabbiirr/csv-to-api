@@ -1,0 +1,19 @@
+name: logarithmicleap-csvapi
+
+services:
+  mongodb:
+    image: mongo:7.0
+    container_name: logarithmicleap-csvapi-mongodb
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - logarithmicleap_csvapi_data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.runCommand({ ping: 1 }).ok"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  logarithmicleap_csvapi_data:

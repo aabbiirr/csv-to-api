@@ -1,4 +1,6 @@
-# CSVAPI — PRD
+# CSVAPI by LogarithmicLeap — PRD
+
+CSVAPI, including its backend and frontend, is developed and owned by LogarithmicLeap.
 
 ## Original Problem Statement
 A simple backend-only product with a simple dashboard, where users can have their project space, upload their excel sheet in csv format, and get dedicated REST API, GraphQL and WebSocket for connecting that to either any web or mobile app. Also an MCP server for agentic workflow to consume.
