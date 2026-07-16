@@ -1,0 +1,32 @@
+{
+  "summary": "First-finish latency test of CSVAPI backend (REST/GraphQL/WS/MCP/auth/analytics) and frontend flow (landing -> login -> new project -> CSV upload -> endpoint tabs -> logout). All critical flows pass.",
+  "tested_scope": ["backend", "frontend", "auth", "integration"],
+  "passed": [
+    "POST /api/auth/login (admin@csvapi.dev) -> 200, sets cookie",
+    "GET /api/auth/me -> 200 returns admin profile",
+    "POST /api/projects -> 200 creates project with api_key",
+    "POST /api/projects/{id}/datasets -> 200 parses CSV (5 rows, 4 cols, types inferred name=string, age=integer, email=string, active=boolean)",
+    "GET /api/v1/{pid}/{slug}?limit=5 with x-api-key -> 200 returns all 5 rows",
+    "GET /api/v1/... without api key -> 401 as expected",
+    "POST /api/graphql/{pid}/{slug} -> 200 returns records via records() field",
+    "POST /api/mcp/{pid} tools/list -> 200 returns list_datasets + query_dataset tools",
+    "POST /api/mcp/{pid} tools/call query_dataset -> 200 returns rows",
+    "WSS /api/ws/{pid}/{slug}?api_key=... -> streams meta + row messages",
+    "GET /api/projects/{id}/analytics -> 200 with by_kind counts + recent list",
+    "Landing page loads with hero-cta-btn, header-cta-btn, footer-cta-btn",
+    "Login flow: admin creds redirect to /dashboard",
+    "Dashboard new-project-btn opens modal; submit-create-btn navigates to /projects/:id",
+    "Project detail shows masked api-key-value; toggle-key-btn, copy-api-key-btn, rotate-key-btn present",
+    "CSV upload via upload-file-input creates dataset shown in datasets-list (auto-selected)",
+    "Endpoint tabs tab-rest, tab-graphql, tab-ws, tab-mcp all present and switch content",
+    "logout-btn on /dashboard clears session and redirects to /login"
+  ],
+  "failed": [],
+  "action_items": [
+    "MINOR: review-request stated logout should return to landing (/), but implementation returns to /login. Confirm intended behavior."
+  ],
+  "success_rate": {"backend": "100%", "frontend": "100%"},
+  "retest_needed": false,
+  "full_testing_deferred": true,
+  "test_credentials": "Loaded from /app/memory/test_credentials.md (admin@csvapi.dev / admin123)"
+}
